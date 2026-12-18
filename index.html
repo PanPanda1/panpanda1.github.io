@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111312">
+    <title>Ore Planner — Clash of Clans equipment planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ore Planner home">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>ORE<span class="brand-light">PLANNER</span></span>
+        </a>
+        <span class="save-state"><span class="save-dot"></span> Saved in this browser</span>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> HERO EQUIPMENT PLANNER</div>
+        <h1>Panda's Overengineered<br><span>Ore Calculator</span></h1>
+        <p>Set your equipment goals, and this tool will map the ore grind and give you a finish date.</p>
+      </section>
+
+      <section class="overview" aria-label="Ore forecast overview">
+        <div class="overview-heading">
+          <div>
+            <div class="eyebrow">FORECAST</div>
+            <h2>Time to your targets</h2>
+          </div>
+          <div class="filter-group">
+            <label class="town-hall-select">
+              <span>Town Hall</span>
+              <select id="townHall" aria-label="Town Hall level"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="ore-grid" id="oreResults" aria-live="polite"></div>
+        <div class="forecast-foot">
+          <span id="activeSummary">Choose equipment to start your forecast.</span>
+          <span class="forecast-note">Calculated from today</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="inventory">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">YOUR LOADOUT</div>
+              <h2>Equipment goals</h2>
+            </div>
+            <button type="button" class="text-button" id="toggleAll">Deselect all</button>
+          </div>
+          <p class="section-copy">Tick the gear you want to include. Levels are capped by your Town Hall; use MAX to set a goal to that cap.</p>
+          <div id="heroGroups" class="hero-groups"></div>
+        </section>
+
+        <aside class="planning">
+          <section class="panel">
+            <div class="panel-title">
+              <span class="panel-icon" aria-hidden="true">↗</span>
+              <div>
+                <h3>Weekly trader</h3>
+                <p>Pick up to 2 Raid Medal offers per ore</p>
+              </div>
+            </div>
+            <div id="traderOptions" class="trader-options"></div>
+          </section>
+
+          <section class="panel inventory-panel">
+            <div class="panel-title">
+              <span class="panel-icon inventory-icon" aria-hidden="true">▤</span>
+              <div>
+                <h3>Ore in storage</h3>
+                <p>Already owned; subtracted from your goals</p>
+              </div>
+            </div>
+            <div id="oreInventory" class="ore-inventory"></div>
+          </section>
+
+          <section class="panel war-panel">
+            <div class="panel-title">
+              <span class="panel-icon war-icon" aria-hidden="true">⚔</span>
+              <div>
+                <h3>Clan wars</h3>
+                <p>War ore is included in your pace</p>
+              </div>
+              <label class="switch" aria-label="Participate in clan wars">
+                <input type="checkbox" id="warToggle">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div class="war-details" id="warDetails">
+              <label class="war-option">
+                <input type="checkbox" id="cwlToggle">
+                <span>Participating in CWL</span>
+              </label>
+              <label class="war-option secondary-war-option">
+                <input type="checkbox" id="secondaryWarsToggle">
+                <span>Participating in Ore Wars during CWL</span>
+              </label>
+              <div class="win-rate-head">
+                <label class="field-label" for="winRateNumber">Clan war win rate</label>
+                <label class="win-rate-entry"><input id="winRateNumber" type="number" min="0" max="100" step="1" value="50" aria-label="Clan war win rate percentage"><span>%</span></label>
+              </div>
+              <input id="winRate" type="range" min="0" max="100" step="1" value="50">
+              <div class="range-hints"><span>0% wins</span><span>100% wins</span></div>
+              <p class="field-help">Wars give 2 attacks every other day. With CWL, you also get daily war ore from the 3rd–9th, plus selected secondary wars.</p>
+            </div>
+          </section>
+
+          <section class="panel income-panel">
+            <div class="panel-title">
+              <span class="panel-icon income-icon" aria-hidden="true">◷</span>
+              <div>
+                <h3>Average daily income</h3>
+                <p id="incomeContext">From star bonus and wars</p>
+              </div>
+            </div>
+            <div id="incomeBreakdown" class="income-breakdown"></div>
+          </section>
+
+          <p class="fine-print">
+            The Star Bonus is based on your Town Hall. The trader adds 10 free Glowy Ore each week plus your selected offers: 500 Shiny for 350 medals, 50 Glowy for 300 medals, or 5 Starry for 350 medals, up to twice per ore. War ore is paused on the 1st–2nd. With CWL selected, CWL ore is earned daily from the 3rd–9th, and standard wars run every other day from the 10th (11 wars/month); without CWL, standard wars run every other day from the 3rd (14 wars/month).
+          </p>
+          <button type="button" class="reset-button" id="resetButton">Reset planner</button>
+        </aside>
+      </div>
+      <footer>ORE PLANNER <span>·</span> An independent fan-made planning tool</footer>
+    </main>
+  </body>
+</html>
