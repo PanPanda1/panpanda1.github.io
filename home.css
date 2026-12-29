@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  --page: #111312;
+  --surface: #191c1a;
+  --line: #303632;
+  --muted: #929a94;
+  --text: #f0f2ed;
+  --purple: #b68af7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(182, 138, 247, .07), transparent 28rem),
+    var(--page);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+a { color: inherit; }
+
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 42px; }
+.topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #252a26; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 13px "Trebuchet MS", Arial, sans-serif; letter-spacing: 1.4px; }
+.brand-light { color: #979e98; font-weight: 500; }
+.brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid var(--purple); border-radius: 9px; color: var(--purple); font-size: 16px; }
+.github-link { color: #a6ada7; font-size: 12px; text-decoration: none; transition: color .18s ease; }
+.github-link span { margin-left: 4px; color: var(--purple); }
+.github-link:hover { color: var(--text); }
+
+.intro { padding: 76px 0 59px; }
+.eyebrow { color: var(--purple); font: 500 10px Consolas, monospace; letter-spacing: 1.5px; }
+.eyebrow-line { display: inline-block; width: 20px; height: 1px; margin: 0 8px 3px 0; background: var(--purple); }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin: 18px 0 13px; font: 600 clamp(42px, 7vw, 68px)/1.04 "Trebuchet MS", Arial, sans-serif; letter-spacing: -3.4px; }
+.period, .headline-detail { color: var(--purple); }
+.intro p { max-width: 480px; margin: 0; color: #a6ada7; font-size: 14px; line-height: 1.7; }
+
+.projects { padding-bottom: 34px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.section-heading h2 { margin: 6px 0 0; font: 600 23px "Trebuchet MS", Arial, sans-serif; letter-spacing: -.5px; }
+.project-count { padding-bottom: 3px; color: #747d76; font: 9px Consolas, monospace; letter-spacing: .8px; }
+.project-card { position: relative; display: grid; grid-template-columns: minmax(220px, .9fr) 1.1fr; min-height: 255px; overflow: hidden; border: 1px solid #353a34; border-radius: 13px; background: linear-gradient(115deg, #1d201c, #191c1a 52%); text-decoration: none; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.project-card:hover { transform: translateY(-3px); border-color: #624c7c; box-shadow: 0 16px 38px #0003; }
+.project-art { position: relative; display: grid; min-height: 255px; place-items: center; overflow: hidden; border-right: 1px solid #2b302b; background: radial-gradient(ellipse at center, #2c2039 0, #211e28 37%, #191c1a 75%); }
+.orbit { position: absolute; width: 188px; height: 188px; border: 1px solid #b68af729; border-radius: 50%; transform: rotate(-28deg) scaleY(.43); }
+.orbit-two { width: 238px; height: 238px; transform: rotate(38deg) scaleY(.43); }
+.ore-gem { z-index: 1; width: 66px; height: 77px; border: 1px solid #d6baff; border-radius: 13px 13px 18px 18px; background: linear-gradient(145deg, #e1ccff 0%, #9b68df 48%, #4e3278 100%); box-shadow: 0 0 38px #b68af755, inset -10px -10px 15px #34204f66; clip-path: polygon(21% 0, 79% 0, 100% 28%, 84% 100%, 16% 100%, 0 28%); transform: rotate(45deg) scale(.8); }
+.art-label { position: absolute; bottom: 23px; color: #a994c2; font: 9px Consolas, monospace; letter-spacing: 1.5px; }
+.project-content { align-self: center; padding: 34px 52px 34px 42px; }
+.project-meta { display: flex; align-items: center; gap: 8px; color: #858e87; font: 9px Consolas, monospace; letter-spacing: .6px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #81bd85; box-shadow: 0 0 8px #81bd8570; }
+.meta-divider { color: #4a514b; }
+.project-content h3 { margin: 13px 0 9px; font: 600 29px "Trebuchet MS", Arial, sans-serif; letter-spacing: -.9px; }
+.project-content p { max-width: 390px; margin: 0; color: #a6ada7; font-size: 12px; line-height: 1.7; }
+.project-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--purple); font-size: 11px; }
+.project-cta span, .card-arrow { transition: transform .18s ease; }
+.project-card:hover .project-cta span { transform: translate(2px, -2px); }
+.card-arrow { position: absolute; top: 20px; right: 21px; color: #858d86; font-size: 16px; }
+.project-card:hover .card-arrow { transform: translate(2px, -2px); color: var(--purple); }
+
+.coming-soon { display: flex; align-items: center; gap: 13px; padding: 18px 19px; border: 1px solid #292e2a; border-radius: 10px; background: #171a18; }
+.coming-icon { display: grid; flex: 0 0 28px; height: 28px; place-items: center; border: 1px solid #3a403a; border-radius: 8px; color: var(--purple); font-size: 18px; }
+.coming-soon p { margin: 0; color: #858d86; font-size: 11px; }
+.coming-soon strong { margin-right: 4px; color: #c7cdc7; font-weight: 500; }
+
+footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 58px; padding: 17px 0 22px; border-top: 1px solid #252a26; color: #737b75; font: 9px Consolas, monospace; letter-spacing: .5px; }
+.footer-note { letter-spacing: 0; }
+.footer-note span { padding-left: 5px; color: var(--purple); }
+
+a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+
+@media (max-width: 650px) {
+  .shell { padding: 0 20px; }
+  .intro { padding: 57px 0 42px; }
+  h1 { letter-spacing: -2.5px; }
+  .project-card { grid-template-columns: 1fr; }
+  .project-art { min-height: 190px; border-right: 0; border-bottom: 1px solid #2b302b; }
+  .project-content { padding: 27px 24px 30px; }
+  .card-arrow { top: auto; right: 22px; bottom: 29px; }
+  footer { margin-top: 42px; }
+}
+
+@media (max-width: 400px) {
+  .shell { padding: 0 15px; }
+  .intro { padding-top: 48px; }
+  h1 { font-size: 40px; }
+  .project-meta { font-size: 8px; }
+  .coming-soon { align-items: flex-start; }
+  footer { font-size: 8px; }
+}
