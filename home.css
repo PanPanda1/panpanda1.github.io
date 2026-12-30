@@ -92,6 +92,7 @@ h1 { margin: 18px 0 13px; font: 600 clamp(42px, 7vw, 68px)/1.04 "Trebuchet MS", 
   transition: color .18s ease, background .18s ease;
 }
 
+.personal-sites summary::marker { content: ""; }
 .personal-sites summary::-webkit-details-marker { display: none; }
 .personal-sites summary:hover { color: #c7cdc7; background: #171a18; }
 .details-marker { color: #747d76; font: 14px Consolas, monospace; }
