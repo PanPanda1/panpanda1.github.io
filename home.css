@@ -67,6 +67,62 @@ h1 { margin: 18px 0 13px; font: 600 clamp(42px, 7vw, 68px)/1.04 "Trebuchet MS", 
 .coming-soon p { margin: 0; color: #858d86; font-size: 11px; }
 .coming-soon strong { margin-right: 4px; color: #c7cdc7; font-weight: 500; }
 
+.personal-sites {
+  margin-top: 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #858d86;
+  font-size: 11px;
+}
+
+.personal-sites[open] {
+  border-color: #292e2a;
+  background: #171a18;
+}
+
+.personal-sites summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  padding: 9px 10px;
+  border-radius: 8px;
+  transition: color .18s ease, background .18s ease;
+}
+
+.personal-sites summary::-webkit-details-marker { display: none; }
+.personal-sites summary:hover { color: #c7cdc7; background: #171a18; }
+.details-marker { color: #747d76; font: 14px Consolas, monospace; }
+.personal-sites[open] summary { width: 100%; justify-content: space-between; }
+.personal-sites[open] .details-marker { color: var(--purple); transform: rotate(45deg); }
+
+.personal-site-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 4px 9px 9px;
+}
+
+.personal-site-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #303632;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.personal-site-list a:hover { border-color: #624c7c; color: var(--text); }
+.personal-site-list a > span:first-child { display: grid; gap: 3px; }
+.personal-site-list strong { font-weight: 500; }
+.personal-site-list small { color: #737b75; font: 9px Consolas, monospace; }
+.personal-site-list a > span:last-child { color: var(--purple); }
+
 footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 58px; padding: 17px 0 22px; border-top: 1px solid #252a26; color: #737b75; font: 9px Consolas, monospace; letter-spacing: .5px; }
 .footer-note { letter-spacing: 0; }
 .footer-note span { padding-left: 5px; color: var(--purple); }
@@ -81,6 +137,7 @@ a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
   .project-art { min-height: 190px; border-right: 0; border-bottom: 1px solid #2b302b; }
   .project-content { padding: 27px 24px 30px; }
   .card-arrow { top: auto; right: 22px; bottom: 29px; }
+  .personal-site-list { grid-template-columns: 1fr; }
   footer { margin-top: 42px; }
 }
 
